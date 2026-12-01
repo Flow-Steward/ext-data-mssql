@@ -1,5 +1,5 @@
 diff --git a/go.mod b/go.mod
-index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61f82c4ea3 100644
+index b59bad092f509a3a96270f963fe1862098f38c65..e72e3e229e5b9faa7debb9f951a97dc4540e240b 100644
 --- a/go.mod
 +++ b/go.mod
 @@ -1,14 +1,12 @@
@@ -38,7 +38,7 @@ index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61
  	github.com/MicahParks/keyfunc/v3 v3.9.2
  	github.com/apache/cassandra-gocql-driver/v2 v2.1.2
  	github.com/cenkalti/backoff/v7 v7.0.3
-@@ -41,7 +39,7 @@ require (
+@@ -41,18 +39,18 @@ require (
  	github.com/go-chi/render v1.0.3
  	github.com/go-goquery/goquery v1.0.1
  	github.com/go-playground/validator/v10 v10.30.6
@@ -47,7 +47,11 @@ index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61
  	github.com/goccy/go-yaml v1.19.2
  	github.com/gocql/gocql v1.17.3
  	github.com/godror/godror v0.52.0
-@@ -52,7 +50,7 @@ require (
+-	github.com/golang-jwt/jwt/v5 v5.3.1
++	github.com/golang-jwt/jwt/v5 v5.4.0
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/google/uuid v1.6.0
+ 	github.com/googleapis/gax-go/v2 v2.27.0
  	github.com/jackc/pgx/v5 v5.13.0
  	github.com/jmoiron/sqlx v1.4.0
  	github.com/looker-open-source/sdk-codegen/go v0.26.24
@@ -285,7 +289,7 @@ index b59bad092f509a3a96270f963fe1862098f38c65..4e6c7f08030cd2509af77191cbf1ec61
  	gopkg.in/ini.v1 v1.67.0 // indirect
  	modernc.org/libc v1.80.1 // indirect
 diff --git a/go.sum b/go.sum
-index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..f6047de972878677693edfb5efc6c4e31940cd38 100644
+index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..01570d9d159d604727f7d4375169351345f3ed76 100644
 --- a/go.sum
 +++ b/go.sum
 @@ -1,14 +1,25 @@
@@ -621,7 +625,7 @@ index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..f6047de972878677693edfb5efc6c4e3
  github.com/go-logfmt/logfmt v0.6.0 h1:wGYYu3uicYdqXVgoYbvnkrPVXkuLM1p1ifugDMEdRi4=
  github.com/go-logfmt/logfmt v0.6.0/go.mod h1:WYhtIu8zTZfxdn5+rREduYbwxfcBr/Vr6KEVveWlfTs=
  github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
-@@ -292,18 +415,26 @@ github.com/go-playground/validator/v10 v10.30.6/go.mod h1:jPLL8SKCXGe/g87QmEyNw3
+@@ -292,25 +415,34 @@ github.com/go-playground/validator/v10 v10.30.6/go.mod h1:jPLL8SKCXGe/g87QmEyNw3
  github.com/go-sql-driver/mysql v1.8.1/go.mod h1:wEBSXgmK//2ZFJyE+qWnIsVGmvmEKlqwuVSjsCm7DZg=
  github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
  github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
@@ -644,11 +648,13 @@ index 1f4ac9f2eaa7fe8ba7eca5e7d7aa7cac673df3df..f6047de972878677693edfb5efc6c4e3
  github.com/godror/knownpb v0.3.0/go.mod h1:PpTyfJwiOEAzQl7NtVCM8kdPCnp3uhxsZYIzZ5PV4zU=
  github.com/gofrs/flock v0.13.0 h1:95JolYOvGMqeH31+FC7D2+uULf6mG61mEZ/A8dRYMzw=
  github.com/gofrs/flock v0.13.0/go.mod h1:jxeyy9R1auM5S6JYDBhDt+E2TCo7DkratH4Pgi8P+Z0=
+-github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
+-github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
 +github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
- github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
- github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
++github.com/golang-jwt/jwt/v5 v5.4.0 h1:jJN4zDEjOuLrf58D7fEGYMrWDiGczMt+IavHmCc8lvM=
++github.com/golang-jwt/jwt/v5 v5.4.0/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
  github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9 h1:au07oEsX2xN0ktxqI+Sida1w446QrXBRJ0nee3SNZlA=
-@@ -311,6 +442,7 @@ github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9/go.mod h1:8vg3r2V
+ github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9/go.mod h1:8vg3r2VgvsThLBIFL93Qb5yWzgyZWhEmBwUJWevAkK0=
  github.com/golang-sql/sqlexp v0.1.0 h1:ZCD6MBpcuOVfGVqsEmY5/4FtYiKz6tSyUv9LPEDei6A=
  github.com/golang-sql/sqlexp v0.1.0/go.mod h1:J4ad9Vo8ZCWQ2GMrC4UCQy1JpCbwU9m3EOqtpKwwwHI=
  github.com/golang/glog v0.0.0-20160126235308-23def4e6c14b/go.mod h1:SBH7ygxi8pfUlaOkMMuAQtPIUF8ecWP5IEl/CR7VP2Q=
