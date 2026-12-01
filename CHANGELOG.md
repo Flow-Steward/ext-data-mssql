@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.17 - 2026-12-01
+
+- Update the reviewed Toolbox Go module lock to golang-jwt/jwt v5.4.0.
+- Rebuild the Linux AMD64 and ARM64 native payloads.
+
 ## 1.3.16 - 2026-11-26
 
 - Use the upstream Gorilla WebSocket masking fix for GHSA-w67g-5rqw-f597.

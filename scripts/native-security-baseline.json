@@ -61,6 +61,7 @@
     "github.com/go-playground/validator/v10": "v10.30.6",
     "github.com/go-sql-driver/mysql": "v1.10.2",
     "github.com/goccy/go-json": "v0.12.0",
+    "github.com/golang-jwt/jwt/v5": "v5.4.0",
     "github.com/google/flatbuffers": "v25.12.19+incompatible",
     "github.com/google/s2a-go": "v0.1.11",
     "github.com/googleapis/enterprise-certificate-proxy": "v0.3.25",
