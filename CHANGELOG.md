@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.18 - 2026-12-02
+
+- Update the Google Enterprise Certificate Proxy to v0.3.26.
+- Rebuild the Linux AMD64 and ARM64 native payloads.
+
 ## 1.3.17 - 2026-12-01
 
 - Update the reviewed Toolbox Go module lock to golang-jwt/jwt v5.4.0.
