@@ -1,5 +1,5 @@
 diff --git a/internal/prebuiltconfigs/tools/alloydb-omni.yaml b/internal/prebuiltconfigs/tools/alloydb-omni.yaml
-index f7ca8b232ed0e79c3ed3696bae3cf02945eba1cb..acf7402cc81d15bd811133f779e160e8834d4f88 100644
+index 8e62ddbd9e56a80bea6a87414a0aca411aa07891..acf7402cc81d15bd811133f779e160e8834d4f88 100644
 --- a/internal/prebuiltconfigs/tools/alloydb-omni.yaml
 +++ b/internal/prebuiltconfigs/tools/alloydb-omni.yaml
 @@ -19,7 +19,7 @@ host: ${ALLOYDB_OMNI_HOST:localhost}
@@ -11,6 +11,15 @@ index f7ca8b232ed0e79c3ed3696bae3cf02945eba1cb..acf7402cc81d15bd811133f779e160e8
  queryParams: ${ALLOYDB_OMNI_QUERY_PARAMS:}
  ---
  kind: tool
+@@ -76,7 +76,7 @@ statement: |
+   SELECT name,
+       setting
+   FROM   pg_settings
+-  WHERE  category IN ('Autovacuum', 'Vacuuming / Automatic Vacuuming');
++  WHERE  category = 'Autovacuum';
+ ---
+ kind: tool
+ name: list_columnar_configurations
 @@ -162,11 +162,7 @@ statement: |
    confirmed_flush_lsn,
    xmin,
@@ -110,7 +119,7 @@ index f7ca8b232ed0e79c3ed3696bae3cf02945eba1cb..acf7402cc81d15bd811133f779e160e8
  - list_roles
  - list_pg_settings
 diff --git a/internal/prebuiltconfigs/tools/alloydb-postgres.yaml b/internal/prebuiltconfigs/tools/alloydb-postgres.yaml
-index 78262d7233dff990246cd5a608e6e6c450e278e0..73d3ec18046692837d66b6a00758eab30a20a506 100644
+index 7fe98c636b1614295cc2e3dac1f5d28d1a3bea54..73d3ec18046692837d66b6a00758eab30a20a506 100644
 --- a/internal/prebuiltconfigs/tools/alloydb-postgres.yaml
 +++ b/internal/prebuiltconfigs/tools/alloydb-postgres.yaml
 @@ -23,7 +23,6 @@ database: ${ALLOYDB_POSTGRES_DATABASE}
@@ -129,6 +138,15 @@ index 78262d7233dff990246cd5a608e6e6c450e278e0..73d3ec18046692837d66b6a00758eab3
  ---
  kind: tool
  name: execute_sql
+@@ -89,7 +87,7 @@ statement: |
+   SELECT name,
+       setting
+   FROM   pg_settings
+-  WHERE  category IN ('Autovacuum', 'Vacuuming / Automatic Vacuuming');
++  WHERE  category = 'Autovacuum';
+ ---
+ kind: tool
+ name: list_memory_configurations
 @@ -157,11 +155,7 @@ statement: |
    confirmed_flush_lsn,
    xmin,
@@ -354,7 +372,7 @@ index 3d63236af6df8556ca119dad5de408aaa0f1daed..6193f478fc5f8687de4e5c734a185198
  - create_backup
  - restore_backup
 diff --git a/internal/prebuiltconfigs/tools/cloud-sql-postgres.yaml b/internal/prebuiltconfigs/tools/cloud-sql-postgres.yaml
-index 47b8826082922cbeb1ae0c8640767b5bd8af54c9..c9858f0e6db4f5b5bd260bc26b906eed66b8a98b 100644
+index 4621b3c7648590b0ee19d751b38cbbd761ac7625..c9858f0e6db4f5b5bd260bc26b906eed66b8a98b 100644
 --- a/internal/prebuiltconfigs/tools/cloud-sql-postgres.yaml
 +++ b/internal/prebuiltconfigs/tools/cloud-sql-postgres.yaml
 @@ -22,13 +22,11 @@ database: ${CLOUD_SQL_POSTGRES_DATABASE}
@@ -380,6 +398,15 @@ index 47b8826082922cbeb1ae0c8640767b5bd8af54c9..c9858f0e6db4f5b5bd260bc26b906eed
  ---
  kind: tool
  name: list_tables
+@@ -91,7 +89,7 @@ statement: |
+   SELECT name,
+       setting
+   FROM   pg_settings
+-  WHERE  category IN ('Autovacuum', 'Vacuuming / Automatic Vacuuming');
++  WHERE  category = 'Autovacuum';
+ ---
+ kind: tool
+ name: list_memory_configurations
 @@ -159,11 +157,7 @@ statement: |
    confirmed_flush_lsn,
    xmin,
@@ -517,7 +544,6 @@ index 47b8826082922cbeb1ae0c8640767b5bd8af54c9..c9858f0e6db4f5b5bd260bc26b906eed
 -- list_specs
 -- get_spec
 -- delete_spec
-\ No newline at end of file
 diff --git a/internal/prebuiltconfigs/tools/mssql.yaml b/internal/prebuiltconfigs/tools/mssql.yaml
 index f14e084baf0351646d23ba3aa97ee3eaa236f041..2ca9c44ec1d6dbf84520a51ec2869301e1d119dc 100644
 --- a/internal/prebuiltconfigs/tools/mssql.yaml
@@ -582,9 +608,18 @@ index e8d4c67d49e9a4174ea88aaaef6b0680fad7b777..9741e5d0808df5cd1857dfb6b68ea04d
 -- show_query_stats
 \ No newline at end of file
 diff --git a/internal/prebuiltconfigs/tools/postgres.yaml b/internal/prebuiltconfigs/tools/postgres.yaml
-index dca429f10221c1433d743e82686644d9d0e4cced..939a4d04c6bc0ea86874f330a243e6908c987b19 100644
+index 7608bf3c5b7791664d2d33798d13aa4dcb090fb4..939a4d04c6bc0ea86874f330a243e6908c987b19 100644
 --- a/internal/prebuiltconfigs/tools/postgres.yaml
 +++ b/internal/prebuiltconfigs/tools/postgres.yaml
+@@ -79,7 +79,7 @@ statement: |
+   SELECT name,
+       setting
+   FROM   pg_settings
+-  WHERE  category IN ('Autovacuum', 'Vacuuming / Automatic Vacuuming');
++  WHERE  category = 'Autovacuum';
+ ---
+ kind: tool
+ name: list_memory_configurations
 @@ -147,11 +147,7 @@ statement: |
    confirmed_flush_lsn,
    xmin,

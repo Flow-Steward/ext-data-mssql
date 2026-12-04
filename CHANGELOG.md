@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.19 - 2026-12-04
+
+- Update the pinned Toolbox source to v1.19.0 and refresh the reviewed Go module lock.
+- Update the requested Google Cloud and OpenTelemetry dependencies for both Linux targets.
+
 ## 1.3.18 - 2026-12-02
 
 - Update the Google Enterprise Certificate Proxy to v0.3.26.
