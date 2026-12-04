@@ -1,7 +1,7 @@
 name: MCP Toolbox for Databases
-version: 1.18.0
-tag: v1.18.0
-commit: 24762d91babd43d91afc3daeeece1cb446266c54
+version: 1.19.0
+tag: v1.19.0
+commit: e396fc7d4787ac3aaa9b369764d91e4f9241ba9e
 source_url: https://github.com/googleapis/mcp-toolbox
 license: Apache-2.0
 build:

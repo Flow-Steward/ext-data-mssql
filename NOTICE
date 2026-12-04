@@ -1,9 +1,9 @@
 Flow Steward Toolbox Dataset Connector
 Copyright 2026 Flow Steward contributors
 
-This extension packages MCP Toolbox for Databases 1.18.0 from
+This extension packages MCP Toolbox for Databases 1.19.0 from
 https://github.com/googleapis/mcp-toolbox at commit
-24762d91babd43d91afc3daeeece1cb446266c54.
+e396fc7d4787ac3aaa9b369764d91e4f9241ba9e.
 
 MCP Toolbox for Databases is Copyright 2024 Google LLC and is licensed under
 the Apache License, Version 2.0. The complete license text is included in
