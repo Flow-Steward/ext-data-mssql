@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.20 - 2026-12-05
+
+- Update OpenTelemetry HTTP and gRPC instrumentation to v0.73.0 and refresh the OpenTelemetry propagators.
+- Update golang.org/x/crypto to v0.60.0 and rebuild both Linux runtime targets.
+
 ## 1.3.19 - 2026-12-04
 
 - Update the pinned Toolbox source to v1.19.0 and refresh the reviewed Go module lock.
