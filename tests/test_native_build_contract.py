@@ -28,7 +28,7 @@ def load_script(name):
 
 
 def fixture_binary(path, machine):
-    version = b"go1.27.4"
+    version = b"go1.27.5"
     modules = bytes.fromhex("3077af0c9274080241e1c107e6d618e6f932433186182072008242104116d8f2")
     blob = b"\xff Go buildinf:" + bytes([8, 2]) + bytes(16)
     blob += bytes([len(version)]) + version + bytes([len(modules)]) + modules
@@ -68,14 +68,14 @@ def native_fixture(tmp_path, monkeypatch):
 def test_native_metadata_is_regenerated_from_actual_binary_bytes(tmp_path, monkeypatch):
     root = native_fixture(tmp_path, monkeypatch)
     provenance = json.loads((root / "toolbox-provenance.json").read_text())
-    assert provenance["upstream_commit"] == "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e"
-    assert provenance["upstream_tag"] == "v1.19.0"
+    assert provenance["upstream_commit"] == "a06773c5df4df550eec0bc52e43f3d336a70c5b5"
+    assert provenance["upstream_tag"] == "v1.20.0"
     expected = []
     for target, record in provenance["binaries"].items():
         binary = root / "bin" / target / "toolbox"
         assert record["sha256"] == hashlib.sha256(binary.read_bytes()).hexdigest()
         assert record["size"] == binary.stat().st_size
-        assert record["go_version"] == "go1.27.4"
+        assert record["go_version"] == "go1.27.5"
         expected.append(f"{record['sha256']}  bin/{target}/toolbox\n")
     assert (root / "SHA256SUMS").read_text() == "".join(expected)
 
@@ -122,8 +122,8 @@ def test_native_ci_cannot_restore_previous_release_binaries():
 
 def test_committed_build_identities_match_reviewed_patches_and_module_floors():
     identity = json.loads((ROOT / "scripts/native-build-identities.json").read_text())
-    assert identity["toolbox_commit"] == "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e"
-    assert identity["toolbox_tag"] == "v1.19.0"
+    assert identity["toolbox_commit"] == "a06773c5df4df550eec0bc52e43f3d336a70c5b5"
+    assert identity["toolbox_tag"] == "v1.20.0"
     patches = list((ROOT / "scripts/patches").glob("*.patch"))
     security_patch = next(path for path in patches if "security" in path.name)
     profile_patch = next(path for path in patches if "profile" in path.name)

@@ -1,7 +1,7 @@
 name: MCP Toolbox for Databases
-version: 1.19.0
-tag: v1.19.0
-commit: e396fc7d4787ac3aaa9b369764d91e4f9241ba9e
+version: 1.20.0
+tag: v1.20.0
+commit: a06773c5df4df550eec0bc52e43f3d336a70c5b5
 source_url: https://github.com/googleapis/mcp-toolbox
 license: Apache-2.0
 build:
@@ -10,7 +10,7 @@ build:
   container_image_role: bootstrap
   compiler_installer: scripts/install-go-toolchain.sh
   compiler_sources: scripts/go-toolchain-sources.json
-  go_version: 1.27.4
+  go_version: 1.27.5
   targets:
   - linux-amd64
   - linux-arm64
