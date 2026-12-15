@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.21 - 2026-12-15
+
+- Update the pinned Toolbox source to v1.20.0, Go to 1.27.5, and the reviewed Go module lock.
+
 ## 1.3.20 - 2026-12-05
 
 - Update OpenTelemetry HTTP and gRPC instrumentation to v0.73.0 and refresh the OpenTelemetry propagators.
