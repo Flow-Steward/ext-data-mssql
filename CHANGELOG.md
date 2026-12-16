@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.22
+
+- Update the reviewed Go module lock for `cloud.google.com/go/auth` v0.24.8, `cloud.google.com/go/cloudsqlconn` v1.27.3, `cloud.google.com/go/monitoring` v1.33.0, `cloud.google.com/go/sql` v0.9.0, `cloud.google.com/go/trace` v1.19.0, `golang.org/x/crypto` v0.62.0, `google.golang.org/genai` v1.83.0.
+- Rebuild the Linux AMD64 and ARM64 extension archives with the pinned Go toolchain.
+
 ## 1.3.21 - 2026-12-15
 
 - Update the pinned Toolbox source to v1.20.0, Go to 1.27.5, and the reviewed Go module lock.
