@@ -7,7 +7,7 @@ import subprocess  # nosec B404
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "a06773c5df4df550eec0bc52e43f3d336a70c5b5"
+COMMIT = "546b0a379687e9128fd5016205992b290969e7cf"
 
 
 @pytest.mark.packaged

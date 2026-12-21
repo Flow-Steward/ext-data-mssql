@@ -3,7 +3,7 @@ Copyright 2026 Flow Steward contributors
 
 This extension packages MCP Toolbox for Databases 1.20.0 from
 https://github.com/googleapis/mcp-toolbox at commit
-a06773c5df4df550eec0bc52e43f3d336a70c5b5.
+546b0a379687e9128fd5016205992b290969e7cf.
 
 MCP Toolbox for Databases is Copyright 2024 Google LLC and is licensed under
 the Apache License, Version 2.0. The complete license text is included in
