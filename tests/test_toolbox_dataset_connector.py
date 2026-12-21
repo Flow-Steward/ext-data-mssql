@@ -1176,7 +1176,7 @@ def test_packaged_toolbox_artifacts_are_pinned_and_bounded() -> None:
     expected = {"linux-amd64": 62, "linux-arm64": 183}
 
     assert provenance["name"] == "MCP Toolbox for Databases"
-    assert provenance["version"] == "1.20.0"
+    assert provenance["version"] == "1.21.0"
     assert provenance["tag"] == "v1.21.0"
     assert provenance["commit"] == "546b0a379687e9128fd5016205992b290969e7cf"
     assert provenance["source_url"] == "https://github.com/googleapis/mcp-toolbox"
