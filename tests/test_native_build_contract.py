@@ -68,8 +68,8 @@ def native_fixture(tmp_path, monkeypatch):
 def test_native_metadata_is_regenerated_from_actual_binary_bytes(tmp_path, monkeypatch):
     root = native_fixture(tmp_path, monkeypatch)
     provenance = json.loads((root / "toolbox-provenance.json").read_text())
-    assert provenance["upstream_commit"] == "a06773c5df4df550eec0bc52e43f3d336a70c5b5"
-    assert provenance["upstream_tag"] == "v1.20.0"
+    assert provenance["upstream_commit"] == "546b0a379687e9128fd5016205992b290969e7cf"
+    assert provenance["upstream_tag"] == "v1.21.0"
     expected = []
     for target, record in provenance["binaries"].items():
         binary = root / "bin" / target / "toolbox"
@@ -122,8 +122,8 @@ def test_native_ci_cannot_restore_previous_release_binaries():
 
 def test_committed_build_identities_match_reviewed_patches_and_module_floors():
     identity = json.loads((ROOT / "scripts/native-build-identities.json").read_text())
-    assert identity["toolbox_commit"] == "a06773c5df4df550eec0bc52e43f3d336a70c5b5"
-    assert identity["toolbox_tag"] == "v1.20.0"
+    assert identity["toolbox_commit"] == "546b0a379687e9128fd5016205992b290969e7cf"
+    assert identity["toolbox_tag"] == "v1.21.0"
     patches = list((ROOT / "scripts/patches").glob("*.patch"))
     security_patch = next(path for path in patches if "security" in path.name)
     profile_patch = next(path for path in patches if "profile" in path.name)
