@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.24
+
+- Update the Go module lock for `cloud.google.com/go/secretmanager` v1.26.0, `github.com/cenkalti/backoff/v7` v7.1.0.
+- Rebuild the Linux AMD64 and ARM64 extension archives.
+
 ## 1.3.23
 
 - Build from MCP Toolbox v1.21.0 and preserve the reviewed connector patches and approved profiles.
